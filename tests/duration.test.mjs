@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+const target = process.env.LAB_TARGET || 'starter';
+const { parseDuration } = await import(`../${target}/index.js`);
+test('feliz: unidade unica', () => { assert.equal(parseDuration('45s'), 45, 'Esperado 45 para "45s"; converta unidade s'); });
+test('feliz: composta', () => { assert.equal(parseDuration('1h 30m 5s'), 5405, 'Esperado 5405 para "1h 30m 5s"; some cada parte'); });
+test('feliz: dias e ordem livre', () => { assert.equal(parseDuration('5s 1d'), 86405, 'Ordem livre e unidade d'); });
+test('borda: zero e espacos extras', () => { assert.equal(parseDuration('  0s  '), 0, 'Faca trim e aceite 0'); });
+test('erro: tipo', () => { assert.throws(() => parseDuration(5), TypeError, 'Nao-string deve lancar TypeError'); });
+test('erro: vazia', () => { assert.throws(() => parseDuration(''), RangeError, 'String vazia deve lancar RangeError'); });
+test('erro: unidade desconhecida', () => { assert.throws(() => parseDuration('3x'), RangeError, 'Unidade x invalida'); });
+test('erro: repetida', () => { assert.throws(() => parseDuration('1m 2m'), RangeError, 'Unidade repetida'); });
+test('erro: formato', () => { assert.throws(() => parseDuration('1.5h'), RangeError, 'Decimais nao suportados'); });
+test('anti-cheating: nao hardcoded', () => { assert.equal(parseDuration('7m 11s'), 431); assert.equal(parseDuration('2d 3h'), 183600); });

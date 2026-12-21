@@ -1,0 +1,1 @@
+{"name":"labpilot","private":true,"type":"module","scripts":{"grade:starter":"powershell -File scripts/grade.ps1 starter","grade":"powershell -File scripts/grade.ps1 solution","audit":"node scripts/audit.mjs"}}
