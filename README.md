@@ -1,92 +1,94 @@
+﻿English | [Português](README-PT.md)
+
 # LabPilot
 
-LabPilot e um projeto de aprendizagem de programacao em JavaScript. Inclui uma CLI local com quizzes de multipla escolha por nivel, desafios avaliados por testes e skills de apoio a autoria de labs.
+LabPilot is a JavaScript programming learning project. It includes a local CLI with multiple-choice quizzes per level, challenges graded by tests, and skills that support lab authoring.
 
-## Funcionalidades
+## Features
 
-- **Quiz de logica:** escolha iniciante, intermediario ou avancado. Cada nivel sorteia cinco perguntas de seu banco, explica as respostas e indica topicos para revisar.
-- **Desafios praticos:** `parseDuration` e tres exercicios basicos (`sumNumbers`, `reverseText` e `countVowels`), com starters, solucoes de referencia e testes.
-- **Skills de apoio:** instrucoes locais em `.agent/skills/` para autoria de labs, testes, dicas, auditoria, acompanhamento e personalidade do mentor.
+- **Logic quiz:** choose beginner, intermediate or advanced. Each level draws five questions from its bank, explains the answers and suggests topics to review.
+- **Hands-on challenges:** `parseDuration` and three basic exercises (`sumNumbers`, `reverseText` and `countVowels`), with starters, reference solutions and tests.
+- **Support skills:** local instructions in `.agent/skills/` for lab authoring, tests, hints, auditing, tracking and mentor personality.
 
-A CLI usa perguntas e feedback definidos no projeto; ela nao chama um modelo de IA ou API externa. As respostas e pontuacoes do quiz nao sao salvas entre execucoes.
+The CLI uses questions and feedback defined in the project; it does not call an AI model or external API. Quiz answers and scores are not saved between runs.
 
-## Requisitos
+## Requirements
 
-- Node.js 20 ou superior.
-- PowerShell para os comandos de grading definidos no `package.json`.
-- Sem dependencias npm externas.
+- Node.js 20 or higher.
+- PowerShell for the grading commands defined in `package.json`.
+- No external npm dependencies.
 
-## Uso
+## Usage
 
-Inicie a interface:
+Start the interface:
 
 ```powershell
 npm start
 ```
 
-No menu, escolha `1` (iniciante), `2` (intermediario), `3` (avancado) ou `0` para sair. Cada quiz apresenta cinco questoes de multipla escolha.
+In the menu, choose `1` (beginner), `2` (intermediate), `3` (advanced) or `0` to exit. Each quiz presents five multiple-choice questions.
 
-### Executar os testes
+### Running the tests
 
-| Comando | O que verifica |
+| Command | What it checks |
 | --- | --- |
-| `npm run grade:starter` | Testes de `parseDuration` contra `starter/index.js` |
-| `npm run grade` | Testes de `parseDuration` contra `solution/index.js` |
-| `npm run grade:basics:starter` | Testes dos desafios basicos contra `starter/basics.js` |
-| `npm run grade:basics` | Testes dos desafios basicos contra `solution/basics.js` |
-| `npm run audit` | Checagens heuristicas de sintaxe, vazamento, enfraquecimento de testes e possiveis segredos |
+| `npm run grade:starter` | `parseDuration` tests against `starter/index.js` |
+| `npm run grade` | `parseDuration` tests against `solution/index.js` |
+| `npm run grade:basics:starter` | Basic challenge tests against `starter/basics.js` |
+| `npm run grade:basics` | Basic challenge tests against `solution/basics.js` |
+| `npm run audit` | Heuristic checks for syntax, leakage, test weakening and possible secrets |
 
-O grading executa os testes com `node --test`. Em um starter ainda incompleto, espera-se que alguns testes falhem; isso indica trabalho pendente, nao necessariamente falha do runner.
+Grading runs the tests with `node --test`. With an incomplete starter, some tests are expected to fail; this indicates pending work, not necessarily a runner failure.
 
-## Skills locais
+## Local skills
 
-As skills sao arquivos de instrucao em Markdown; o ambiente de agente precisa carrega-los para que orientem o agente.
+Skills are instruction files in Markdown; the agent environment must load them for them to guide the agent.
 
-| Skill | Responsabilidade |
+| Skill | Responsibility |
 | --- | --- |
-| `labpilot-mentor` | Define o tom do mentor e como orientar respostas, erros e quizzes. |
-| `lab-curriculum-architect` | Orienta a criacao da especificacao pedagogica do lab. |
-| `starter-scaffolder` | Orienta a criacao do starter sem incluir o gabarito. |
-| `test-harness-author` | Orienta a criacao de testes e do runner de grading. |
-| `hint-ladder-designer` | Orienta a escrita de dicas graduais sem revelar a solucao. |
-| `sandbox-qa-auditor` | Orienta a execucao e o registro de verificacoes. |
-| `telemetry-and-checkpoint` | Orienta a atualizacao de estado, plano e registro de falhas. |
+| `labpilot-mentor` | Defines the mentor's tone and how to guide answers, errors and quizzes. |
+| `lab-curriculum-architect` | Guides creation of the lab's pedagogical specification. |
+| `starter-scaffolder` | Guides creation of the starter without including the answer key. |
+| `test-harness-author` | Guides creation of tests and the grading runner. |
+| `hint-ladder-designer` | Guides writing graduated hints without revealing the solution. |
+| `sandbox-qa-auditor` | Guides running and recording verifications. |
+| `telemetry-and-checkpoint` | Guides updating state, plan and failure log. |
 
-## Estrutura atual
+## Current structure
 
 ```text
-.agent/skills/        Instrucoes locais do agente
+.agent/skills/        Local agent instructions
 starter/
-  basics.js            Starter dos tres desafios basicos
-  index.js             Starter de parseDuration
+  basics.js            Starter for the three basic challenges
+  index.js             Starter for parseDuration
 solution/
-  basics.js            Solucao dos desafios basicos
-  index.js             Solucao de parseDuration
+  basics.js            Solution for the basic challenges
+  index.js             Solution for parseDuration
 tests/
-  basics.test.mjs      Testes dos desafios basicos
-  duration.test.mjs    Testes de parseDuration
-  quiz.test.mjs        Testes do banco e da avaliacao do quiz
+  basics.test.mjs      Basic challenge tests
+  duration.test.mjs    parseDuration tests
+  quiz.test.mjs        Quiz bank and grading tests
 scripts/
-  audit.mjs           Auditoria heuristica
-  grade.ps1           Runner de testes para PowerShell
-cli.js                Interface de terminal
-quiz.js               Perguntas, niveis e avaliacao de respostas
-package.json          Comandos npm do projeto
-LAB_SPEC.md           Contrato do desafio parseDuration
-BASICS_SPEC.md        Contratos dos desafios basicos
-hints.md              Dicas do desafio parseDuration
-STATE.md              Estado registrado do projeto
-PLAN.md               Plano registrado
-DECISIONS.md          Decisoes tecnicas
-FAILURES.md           Falhas recorrentes registradas
-VERIFICATION_LOG.md   Evidencias de verificacao
+  audit.mjs           Heuristic audit
+  grade.ps1           Test runner for PowerShell
+cli.js                Terminal interface
+quiz.js               Questions, levels and answer grading
+package.json          Project npm commands
+LAB_SPEC-EN.md        parseDuration challenge contract
+BASICS_SPEC-EN.md     Basic challenge contracts
+hints-EN.md           parseDuration hints
+STATE-EN.md           Recorded project state
+PLAN-EN.md            Recorded plan
+DECISIONS-EN.md       Technical decisions
+FAILURES-EN.md        Recorded recurring failures
+VERIFICATION_LOG-EN.md  Verification evidence
 ```
 
-## Limites conhecidos
+## Known limitations
 
-- Os desafios e quizzes atuais sao de JavaScript; Python e TypeScript ainda nao estao implementados.
-- `npm run audit` usa regras heuristicas, nao substitui uma auditoria de seguranca completa, ESLint ou verificacao de tipos.
-- No estado atual deste workspace, `starter/index.js` contem uma implementacao completa de `parseDuration`: `npm run grade:starter` passa 10/10, mas `npm run audit` sinaliza `starter leaks solution`. `starter/basics.js` ainda e um scaffold incompleto e seus testes devem falhar ate a implementacao.
-- O runner de grading disponivel e `scripts/grade.ps1`; nao existe `scripts/grade.sh`.
+- Current challenges and quizzes are JavaScript; Python and TypeScript are not yet implemented.
+- `npm run audit` uses heuristic rules; it does not replace a full security audit, ESLint or type checking.
+- In the current state of this workspace, `starter/index.js` contains a full `parseDuration` implementation: `npm run grade:starter` passes 10/10, but `npm run audit` flags `starter leaks solution`. `starter/basics.js` is still an incomplete scaffold and its tests should fail until implemented.
+- The available grading runner is `scripts/grade.ps1`; there is no `scripts/grade.sh`.
 
-Para os resultados mais recentes de execucao, consulte [VERIFICATION_LOG.md](./VERIFICATION_LOG.md).
+For the latest run results, see [VERIFICATION_LOG-EN.md](./VERIFICATION_LOG-EN.md).

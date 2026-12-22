@@ -1,4 +1,6 @@
-﻿# LabPilot
+﻿[English](README.md) | Português
+
+# LabPilot
 
 LabPilot e um projeto de aprendizagem de programacao em JavaScript. Inclui uma CLI local com quizzes de multipla escolha por nivel, desafios avaliados por testes e skills de apoio a autoria de labs.
 
