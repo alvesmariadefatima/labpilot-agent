@@ -1,3 +1,6 @@
+﻿import { questionBankEn, DIFFICULTY_LEVELS_EN } from './quiz.en.js';
+import { extraBanks, extraLevels } from './quiz.i18n.js';
+
 const questionBank = {
   beginner: [
     {
@@ -153,8 +156,19 @@ export const DIFFICULTY_LEVELS = [
   { id: 'advanced', label: 'Avancado', topics: 'recursao, complexidade, closures e referencias' },
 ];
 
-export function pickQuestions(difficulty, count = 5, random = Math.random) {
-  const bank = questionBank[difficulty];
+export function getLevels(lang = 'pt') {
+  if (lang === 'en') return DIFFICULTY_LEVELS_EN;
+  return extraLevels[lang] ?? DIFFICULTY_LEVELS;
+}
+
+function translate(question, translated) {
+  return { ...question, topic: translated.topic, prompt: translated.prompt, options: translated.options, explanation: translated.explanation };
+}
+
+export function pickQuestions(difficulty, count = 5, random = Math.random, lang = 'pt') {
+  const base = questionBank[difficulty];
+  const translated = lang === 'en' ? questionBankEn : extraBanks[lang];
+  const bank = base && translated ? base.map((q, i) => translate(q, translated[difficulty][i])) : base;
   if (!bank) {
     throw new RangeError(`nivel de dificuldade invalido: ${difficulty}`);
   }
